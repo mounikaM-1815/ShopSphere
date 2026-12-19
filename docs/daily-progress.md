@@ -20,3 +20,68 @@ To develop a full-stack e-commerce application using Python, FastAPI, and MySQL 
 - Verify Python and pip installation.
 - Check MySQL Workbench connection.
 - Begin backend environment setup.
+# ShopSphere – Daily Development Log
+
+## Day 2: Python Environment Setup and First FastAPI Application
+
+### 1. Python Environment Setup
+- Checked the Python installation on Windows.
+- Identified the available Python versions.
+- Found that the initial environment was using an experimental free-threading Python build.
+- Switched to standard Python 3.13.2.
+- Created a virtual environment using `venv`.
+- Activated the virtual environment using PowerShell.
+
+### 2. Backend Dependencies
+Installed the following packages:
+- FastAPI – Used to develop backend APIs.
+- Uvicorn – Used to run the FastAPI application.
+
+Created `requirements.txt` to record the installed Python dependencies.
+
+### 3. First FastAPI Application
+Created `backend/main.py` and implemented the first API.
+
+```python
+from fastapi import FastAPI
+
+app = FastAPI()
+
+@app.get("/")
+def home():
+    return {"message": "Welcome to ShopSphere!"}
+```
+
+### 4. API Testing
+- Started the application using Uvicorn.
+- Used the `--reload` option during development.
+- Opened the local server in the browser.
+- Successfully received the response:
+
+```json
+{
+    "message": "Welcome to ShopSphere!"
+}
+```
+
+- Received HTTP status code `200 OK`.
+
+### 5. Git and GitHub
+- Created `.gitignore` to exclude unnecessary files.
+- Excluded the virtual environment from Git tracking.
+- Added the backend source code and dependency file.
+- Committed and pushed the backend setup to GitHub.
+
+### 6. What I Learned
+- Creating and activating a Python virtual environment.
+- Installing Python packages using pip.
+- Understanding FastAPI application initialization.
+- Creating a GET endpoint.
+- Running an API using Uvicorn.
+- Testing an API through a browser.
+- Understanding HTTP 200 OK.
+
+### Next Steps
+- Learn HTTP methods: GET, POST, PUT and DELETE.
+- Create product-related API endpoints.
+- Understand how backend APIs handle product information.
