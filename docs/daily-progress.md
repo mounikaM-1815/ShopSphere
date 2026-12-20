@@ -85,3 +85,21 @@ def home():
 - Learn HTTP methods: GET, POST, PUT and DELETE.
 - Create product-related API endpoints.
 - Understand how backend APIs handle product information.
+## Day 3: Creating the Product API
+
+### Completed Tasks
+- Configured a standard Python virtual environment.
+- Installed FastAPI and Uvicorn.
+- Created a sample product list using Python dictionaries.
+- Implemented a GET endpoint at `/products`.
+- Tested the API using the browser.
+
+### What I Learned
+- Difference between GET, POST, PUT, and DELETE.
+- How FastAPI handles HTTP requests.
+- How API endpoints return JSON data.
+- How to run a FastAPI application using Uvicorn.
+
+### Next Steps
+- Create an API to retrieve a product by ID.
+- Learn how POST requests work.
