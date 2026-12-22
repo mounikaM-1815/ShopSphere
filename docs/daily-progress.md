@@ -103,3 +103,45 @@ def home():
 ### Next Steps
 - Create an API to retrieve a product by ID.
 - Learn how POST requests work.
+## Day 4: Product Details API
+
+### Completed Tasks
+- Created a GET endpoint to retrieve an individual product.
+- Implemented a dynamic URL path parameter called `product_id`.
+- Used a Python for loop to search for products.
+- Added HTTP 404 error handling for unavailable products.
+
+### What I Learned
+- How path parameters work in FastAPI.
+- How to retrieve a product using its ID.
+- How HTTPException handles errors.
+- Difference between retrieving all products and retrieving one product.
+
+### Next Steps
+- Understand POST requests.
+- Implement an API to add new products.
+## Day 5: Implemented POST Product API
+
+### Concepts Learned
+- Understood the POST HTTP method.
+- Learned how FastAPI receives JSON request data.
+- Understood Pydantic BaseModel and data validation.
+- Learned how to convert a Pydantic model into a dictionary using `model_dump()`.
+
+### Implementation
+- Created a POST endpoint at `/products`.
+- Implemented functionality to add new products.
+- Added duplicate product ID validation.
+- Used HTTPException to handle duplicate product IDs.
+
+### Testing
+- Opened FastAPI Swagger UI.
+- Tested the POST endpoint by adding a new product.
+- Verified duplicate product ID validation.
+- Checked API responses.
+
+### Learning Outcome
+Learned how to create a POST API in FastAPI and validate incoming product information before adding it to the product list.
+
+### Next Steps
+Implement the PUT API to update existing product details.
