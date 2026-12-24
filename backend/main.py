@@ -15,6 +15,9 @@ class Product(BaseModel):
     id: int
     name: str
     price: float
+class ProductUpdate(BaseModel):
+    name: str
+    price: float
 
 
 @app.get("/")
@@ -55,3 +58,23 @@ def add_product(product: Product):
         "message": "Product added successfully",
         "product": product
     }
+
+# Update an existing product
+@app.put("/products/{product_id}")
+def update_product(product_id: int, updated_product: ProductUpdate):
+
+    for product in products:
+        if product["id"] == product_id:
+
+            product["name"] = updated_product.name
+            product["price"] = updated_product.price
+
+            return {
+                "message": "Product updated successfully",
+                "product": product
+            }
+
+    raise HTTPException(
+        status_code=404,
+        detail="Product not found"
+    )

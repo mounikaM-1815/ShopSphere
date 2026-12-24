@@ -145,3 +145,29 @@ Learned how to create a POST API in FastAPI and validate incoming product inform
 
 ### Next Steps
 Implement the PUT API to update existing product details.
+git status
+
+## Day 6: Implemented PUT Product API
+
+### Concepts Learned
+- Understood the PUT HTTP method.
+- Learned how to update existing product information.
+- Practiced using URL path parameters.
+- Learned how to use Pydantic models for update requests.
+
+### Implementation
+- Created a ProductUpdate model.
+- Implemented PUT `/products/{product_id}` endpoint.
+- Added functionality to update product names and prices.
+- Added 404 error handling for products that do not exist.
+
+### Testing
+- Successfully tested the PUT API using Swagger UI.
+- Verified that existing product details were updated.
+- Tested the API with a nonexistent product ID.
+
+### Learning Outcome
+Learned how to update existing product information using FastAPI.
+
+### Next Steps
+Implement DELETE API to remove products.
