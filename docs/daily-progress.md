@@ -171,3 +171,25 @@ Learned how to update existing product information using FastAPI.
 
 ### Next Steps
 Implement DELETE API to remove products.
+## Day 7: Implemented DELETE Product API
+
+### Concepts Learned
+- Understood the DELETE HTTP method.
+- Learned how to remove existing products.
+- Practiced using URL path parameters.
+- Learned 404 error handling.
+
+### Implementation
+- Created DELETE `/products/{product_id}` endpoint.
+- Implemented product deletion functionality.
+- Added error handling for nonexistent product IDs.
+
+### Testing
+- Successfully tested the DELETE API using Swagger UI.
+- Verified successful product deletion.
+
+### Learning Outcome
+Learned how to delete existing product information using FastAPI.
+
+### Next Steps
+Connect FastAPI with MySQL database.
