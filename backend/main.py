@@ -54,20 +54,41 @@ def get_product(product_id: int):
 # Add a new product
 @app.post("/products")
 def add_product(product: Product):
-    for existing_product in products:
-        if existing_product["id"] == product.id:
+
+    connection = get_db_connection()
+    cursor = connection.cursor(dictionary=True)
+
+    try:
+        # Check whether product ID already exists
+        cursor.execute(
+            "SELECT * FROM products WHERE id = %s",
+            (product.id,)
+        )
+
+        existing_product = cursor.fetchone()
+
+        if existing_product:
             raise HTTPException(
                 status_code=400,
                 detail="Product ID already exists"
             )
 
-    products.append(product.model_dump())
+        # Insert new product
+        cursor.execute(
+            "INSERT INTO products (id, name, price) VALUES (%s, %s, %s)",
+            (product.id, product.name, product.price)
+        )
 
-    return {
-        "message": "Product added successfully",
-        "product": product
-    }
+        connection.commit()
 
+        return {
+            "message": "Product added successfully",
+            "product": product
+        }
+
+    finally:
+        cursor.close()
+        connection.close()
 # Update an existing product
 @app.put("/products/{product_id}")
 def update_product(product_id: int, updated_product: ProductUpdate):

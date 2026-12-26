@@ -218,3 +218,30 @@ Learned how to connect a FastAPI application with a MySQL database and retrieve 
 
 ### Next Steps
 Implement POST, PUT and DELETE APIs using MySQL.
+## Day 9: Implemented POST Product API Using MySQL
+
+### Concepts Learned
+- Understood SQL INSERT queries.
+- Learned how to insert records using Python MySQL Connector.
+- Practiced parameterized SQL queries.
+- Understood database transactions and `commit()`.
+- Learned duplicate product ID validation.
+
+### Implementation
+- Connected the POST `/products` endpoint to MySQL.
+- Implemented product insertion into the products table.
+- Added duplicate product ID checking.
+- Used `fetchone()` to check existing records.
+- Used `connection.commit()` to save database changes.
+
+### Testing
+- Successfully inserted a new product through Swagger UI.
+- Verified the inserted product in MySQL Workbench.
+- Tested duplicate product ID validation.
+- Confirmed that duplicate products are not inserted.
+
+### Learning Outcome
+Learned how to insert product information into a MySQL database through FastAPI.
+
+### Next Steps
+Implement PUT Product API using MySQL.
