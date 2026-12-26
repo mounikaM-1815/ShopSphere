@@ -1,4 +1,4 @@
-
+from database import get_db_connection
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
@@ -27,8 +27,17 @@ def home():
 
 @app.get("/products")
 def get_products():
-    return products
+    connection = get_db_connection()
+    cursor = connection.cursor(dictionary=True)
 
+    cursor.execute("SELECT * FROM products")
+
+    products = cursor.fetchall()
+
+    cursor.close()
+    connection.close()
+
+    return products
 
 @app.get("/products/{product_id}")
 def get_product(product_id: int):

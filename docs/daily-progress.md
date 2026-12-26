@@ -193,3 +193,28 @@ Learned how to delete existing product information using FastAPI.
 
 ### Next Steps
 Connect FastAPI with MySQL database.
+## Day 8: Connected FastAPI with MySQL
+
+### Concepts Learned
+- Understood how Python connects to MySQL.
+- Learned about database connections and cursors.
+- Practiced executing SQL queries using Python.
+- Understood environment variables and `.env` files.
+
+### Implementation
+- Installed MySQL Server and MySQL Workbench.
+- Created the `shopshere` database and `products` table.
+- Installed `mysql-connector-python` and `python-dotenv`.
+- Created `database.py` for database connectivity.
+- Connected FastAPI GET `/products` endpoint to MySQL.
+
+### Testing
+- Successfully tested the Python-MySQL connection.
+- Retrieved products through FastAPI Swagger UI.
+- Verified that newly inserted MySQL records appeared in the API response.
+
+### Learning Outcome
+Learned how to connect a FastAPI application with a MySQL database and retrieve live product data.
+
+### Next Steps
+Implement POST, PUT and DELETE APIs using MySQL.
