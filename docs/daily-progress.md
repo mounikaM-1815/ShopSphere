@@ -245,3 +245,29 @@ Learned how to insert product information into a MySQL database through FastAPI.
 
 ### Next Steps
 Implement PUT Product API using MySQL.
+## Day 10: Implemented PUT Product API Using MySQL
+
+### Concepts Learned
+- Understood SQL UPDATE queries.
+- Learned how to modify existing database records.
+- Practiced parameterized SQL queries.
+- Understood the importance of connection.commit().
+- Learned how to handle nonexistent product IDs.
+
+### Implementation
+- Connected PUT `/products/{product_id}` to MySQL.
+- Implemented product existence checking.
+- Updated product names and prices using SQL UPDATE.
+- Added HTTP 404 error handling.
+
+### Testing
+- Successfully updated product details through Swagger UI.
+- Verified updated records in MySQL Workbench.
+- Tested nonexistent product IDs.
+- Confirmed that changes were saved in MySQL.
+
+### Learning Outcome
+Learned how to update existing product records in MySQL through FastAPI.
+
+### Next Steps
+Implement DELETE Product API using MySQL.

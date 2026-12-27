@@ -93,21 +93,44 @@ def add_product(product: Product):
 @app.put("/products/{product_id}")
 def update_product(product_id: int, updated_product: ProductUpdate):
 
-    for product in products:
-        if product["id"] == product_id:
+    connection = get_db_connection()
+    cursor = connection.cursor(dictionary=True)
 
-            product["name"] = updated_product.name
-            product["price"] = updated_product.price
+    try:
+        # Check whether product exists
+        cursor.execute(
+            "SELECT * FROM products WHERE id = %s",
+            (product_id,)
+        )
 
-            return {
-                "message": "Product updated successfully",
-                "product": product
+        existing_product = cursor.fetchone()
+
+        if not existing_product:
+            raise HTTPException(
+                status_code=404,
+                detail="Product not found"
+            )
+
+        # Update product details
+        cursor.execute(
+            "UPDATE products SET name = %s, price = %s WHERE id = %s",
+            (updated_product.name, updated_product.price, product_id)
+        )
+
+        connection.commit()
+
+        return {
+            "message": "Product updated successfully",
+            "product": {
+                "id": product_id,
+                "name": updated_product.name,
+                "price": updated_product.price
             }
+        }
 
-    raise HTTPException(
-        status_code=404,
-        detail="Product not found"
-    )
+    finally:
+        cursor.close()
+        connection.close()
 # Delete an existing product
 @app.delete("/products/{product_id}")
 def delete_product(product_id: int):
