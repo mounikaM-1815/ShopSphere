@@ -1,16 +1,12 @@
 from database import get_db_connection
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-
 app = FastAPI()
-
 products = [
     {"id": 1, "name": "Laptop", "price": 50000},
     {"id": 2, "name": "Mobile", "price": 20000},
     {"id": 3, "name": "Headphones", "price": 2000}
 ]
-
-# Define the structure of a product
 class Product(BaseModel):
     id: int
     name: str
@@ -18,13 +14,9 @@ class Product(BaseModel):
 class ProductUpdate(BaseModel):
     name: str
     price: float
-
-
 @app.get("/")
 def home():
     return {"message": "Welcome to ShopSphere"}
-
-
 @app.get("/products")
 def get_products():
     connection = get_db_connection()
@@ -41,9 +33,23 @@ def get_products():
 
 @app.get("/products/{product_id}")
 def get_product(product_id: int):
-    for product in products:
-        if product["id"] == product_id:
-            return product
+    connection = get_db_connection()
+    cursor = connection.cursor(dictionary=True)
+
+    cursor.execute("SELECT * FROM products WHERE id = %s", (product_id,))
+
+    product = cursor.fetchone()
+
+    cursor.close()
+    connection.close()
+
+    if not product:
+        raise HTTPException(
+            status_code=404,
+            detail="Product not found"
+        )
+
+    return product
 
     raise HTTPException(
         status_code=404,
@@ -135,17 +141,37 @@ def update_product(product_id: int, updated_product: ProductUpdate):
 @app.delete("/products/{product_id}")
 def delete_product(product_id: int):
 
-    for product in products:
-        if product["id"] == product_id:
+    connection = get_db_connection()
+    cursor = connection.cursor(dictionary=True)
 
-            products.remove(product)
+    try:
+        # Check whether product exists
+        cursor.execute(
+            "SELECT * FROM products WHERE id = %s",
+            (product_id,)
+        )
 
-            return {
-                "message": "Product deleted successfully",
-                "product": product
-            }
+        existing_product = cursor.fetchone()
 
-    raise HTTPException(
-        status_code=404,
-        detail="Product not found"
-    )
+        if not existing_product:
+            raise HTTPException(
+                status_code=404,
+                detail="Product not found"
+            )
+
+        # Delete product
+        cursor.execute(
+            "DELETE FROM products WHERE id = %s",
+            (product_id,)
+        )
+
+        connection.commit()
+
+        return {
+            "message": "Product deleted successfully",
+            "product": existing_product
+        }
+
+    finally:
+        cursor.close()
+        connection.close()

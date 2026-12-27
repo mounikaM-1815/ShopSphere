@@ -271,3 +271,30 @@ Learned how to update existing product records in MySQL through FastAPI.
 
 ### Next Steps
 Implement DELETE Product API using MySQL.
+## Day 11: Implemented DELETE Product API Using MySQL
+
+### Concepts Learned
+- Understood SQL DELETE queries.
+- Learned how to delete database records.
+- Practiced checking whether a product exists before deletion.
+- Understood database transactions and commit().
+- Learned HTTP 404 error handling.
+
+### Implementation
+- Connected DELETE `/products/{product_id}` to MySQL.
+- Implemented product existence checking.
+- Added product deletion using SQL DELETE.
+- Returned the deleted product details.
+- Added error handling for nonexistent product IDs.
+
+### Testing
+- Successfully deleted a temporary product through Swagger UI.
+- Verified the deletion in MySQL Workbench.
+- Tested nonexistent product IDs.
+- Confirmed that existing products remained unchanged.
+
+### Learning Outcome
+Learned how to delete product records from MySQL through FastAPI.
+
+### Next Steps
+Start implementing shopping cart functionality.
