@@ -298,3 +298,14 @@ Learned how to delete product records from MySQL through FastAPI.
 
 ### Next Steps
 Start implementing shopping cart functionality.
+### Day 12 – Shopping Cart APIs
+
+- Created the `cart_items` table in MySQL.
+- Implemented POST API to add products to the cart.
+- Implemented GET API to view cart items using SQL JOIN.
+- Calculated cart item subtotals.
+- Implemented PUT API to update cart quantities.
+- Implemented DELETE API to remove cart items.
+- Tested cart APIs using FastAPI Swagger UI.
+
+**Status:** Completed

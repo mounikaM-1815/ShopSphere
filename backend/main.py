@@ -14,6 +14,13 @@ class Product(BaseModel):
 class ProductUpdate(BaseModel):
     name: str
     price: float
+class CartItem(BaseModel):
+    product_id: int
+    quantity: int
+
+class CartUpdate(BaseModel):
+    quantity: int
+
 @app.get("/")
 def home():
     return {"message": "Welcome to ShopSphere"}
@@ -170,6 +177,147 @@ def delete_product(product_id: int):
         return {
             "message": "Product deleted successfully",
             "product": existing_product
+        }
+
+    finally:
+        cursor.close()
+        connection.close()
+@app.post("/cart")
+def add_to_cart(item: CartItem):
+
+    connection = get_db_connection()
+    cursor = connection.cursor(dictionary=True)
+
+    try:
+        # Check whether product exists
+        cursor.execute(
+            "SELECT * FROM products WHERE id = %s",
+            (item.product_id,)
+        )
+
+        product = cursor.fetchone()
+
+        if not product:
+            raise HTTPException(
+                status_code=404,
+                detail="Product not found"
+            )
+
+        # Add product to cart
+        cursor.execute(
+            "INSERT INTO cart_items (product_id, quantity) VALUES (%s, %s)",
+            (item.product_id, item.quantity)
+        )
+
+        connection.commit()
+
+        return {
+            "message": "Product added to cart successfully",
+            "cart_item": {
+                "product_id": item.product_id,
+                "quantity": item.quantity
+            }
+        }
+
+    finally:
+        cursor.close()
+        connection.close()
+
+@app.get("/cart")
+def view_cart():
+
+    connection = get_db_connection()
+    cursor = connection.cursor(dictionary=True)
+
+    try:
+        cursor.execute("""
+            SELECT
+                cart_items.id,
+                products.id AS product_id,
+                products.name,
+                products.price,
+                cart_items.quantity,
+                (products.price * cart_items.quantity) AS subtotal
+            FROM cart_items
+            JOIN products
+            ON cart_items.product_id = products.id
+        """)
+
+        cart_items = cursor.fetchall()
+
+        return cart_items
+
+    finally:
+        cursor.close()
+        connection.close()
+
+@app.put("/cart/{cart_id}")
+def update_cart(cart_id: int, item: CartUpdate):
+
+    connection = get_db_connection()
+    cursor = connection.cursor(dictionary=True)
+
+    try:
+        cursor.execute(
+            "SELECT * FROM cart_items WHERE id = %s",
+            (cart_id,)
+        )
+
+        existing_item = cursor.fetchone()
+
+        if not existing_item:
+            raise HTTPException(
+                status_code=404,
+                detail="Cart item not found"
+            )
+
+        cursor.execute(
+            "UPDATE cart_items SET quantity = %s WHERE id = %s",
+            (item.quantity, cart_id)
+        )
+
+        connection.commit()
+
+        return {
+            "message": "Cart quantity updated successfully",
+            "cart_id": cart_id,
+            "quantity": item.quantity
+        }
+
+    finally:
+        cursor.close()
+        connection.close()
+
+@app.delete("/cart/{cart_id}")
+def remove_from_cart(cart_id: int):
+
+    connection = get_db_connection()
+    cursor = connection.cursor(dictionary=True)
+
+    try:
+        cursor.execute(
+            "SELECT * FROM cart_items WHERE id = %s",
+            (cart_id,)
+        )
+
+        existing_item = cursor.fetchone()
+
+        if not existing_item:
+            raise HTTPException(
+                status_code=404,
+                detail="Cart item not found"
+            )
+
+        cursor.execute(
+            "DELETE FROM cart_items WHERE id = %s",
+            (cart_id,)
+        )
+
+        connection.commit()
+
+        return {
+            "message": "Product removed from cart successfully",
+            "cart_item": existing_item
         }
 
     finally:
