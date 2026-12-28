@@ -309,3 +309,16 @@ Start implementing shopping cart functionality.
 - Tested cart APIs using FastAPI Swagger UI.
 
 **Status:** Completed
+### Day 13 – ShopSphere Frontend Development
+
+- Created the homepage using HTML.
+- Connected CSS to HTML.
+- Designed the ShopSphere navigation bar.
+- Created the hero section.
+- Added product cards for Laptop, Mobile and Headphones.
+- Added product images.
+- Styled the website using a dark navy and purple theme.
+- Implemented responsive design using CSS media queries.
+- Tested the website in desktop and mobile views.
+
+**Status:** Completed
