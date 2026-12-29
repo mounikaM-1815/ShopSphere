@@ -333,3 +333,15 @@ Start implementing shopping cart functionality.
 - Verified cart data using Swagger UI and MySQL.
 
 **Status:** Completed
+### Day 15 – Dynamic Product Display
+
+- Updated the ShopSphere homepage to support dynamic product display.
+- Removed hardcoded product cards from HTML.
+- Used JavaScript Fetch API to connect with the FastAPI GET `/products` endpoint.
+- Retrieved product information from the MySQL database through FastAPI.
+- Used JavaScript `forEach()` to generate product cards automatically.
+- Displayed product names and prices dynamically.
+- Connected dynamically generated Add to Cart buttons with product IDs.
+- Tested the website and verified that products were loading successfully.
+
+**Status:** Completed

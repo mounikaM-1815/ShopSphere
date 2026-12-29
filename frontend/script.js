@@ -24,3 +24,39 @@ async function addToCart(productId) {
         console.error(error);
     }
 }
+
+async function loadProducts() {
+
+    try {
+        const response = await fetch("http://127.0.0.1:8000/products");
+
+        const products = await response.json();
+
+        const container = document.getElementById("product-container");
+
+        container.innerHTML = "";
+
+        products.forEach(product => {
+
+            const productCard = document.createElement("div");
+
+            productCard.className = "product-card";
+
+            productCard.innerHTML = `
+                <h3>${product.name}</h3>
+                <p>Price: ₹${product.price}</p>
+                <button onclick="addToCart(${product.id})">
+                    Add to Cart
+                </button>
+            `;
+
+            container.appendChild(productCard);
+
+        });
+
+    } catch (error) {
+        console.error("Error loading products:", error);
+    }
+}
+
+loadProducts();
