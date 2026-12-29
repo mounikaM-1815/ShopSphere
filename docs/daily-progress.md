@@ -345,3 +345,26 @@ Start implementing shopping cart functionality.
 - Tested the website and verified that products were loading successfully.
 
 **Status:** Completed
+### Day 16 – Product Search, Sorting and Filtering
+
+**Completed Tasks:**
+
+- Added a search bar to search products by name.
+- Implemented dynamic product searching using JavaScript.
+- Added a Clear Search button.
+- Implemented product sorting by price (Low to High and High to Low).
+- Added minimum and maximum price inputs.
+- Implemented price range filtering.
+- Added validation to prevent minimum price from exceeding maximum price.
+- Implemented dynamic product count to display the number of matching products.
+- Combined search, sorting and price filtering using a common filtering function.
+- Ensured multiple filters work together correctly.
+- Tested all features successfully.
+
+**Technologies Used:**
+- HTML
+- JavaScript
+- FastAPI
+- MySQL
+
+**Status:** Completed 

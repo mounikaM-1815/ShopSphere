@@ -26,11 +26,50 @@
 
     <!-- Products Section -->
     <section id="products">
+
         <h2>Our Products</h2>
 
-        <div class="product-container" id="product-container">
-            <!-- Products will be loaded from MySQL using JavaScript -->
+        <!-- Product Search -->
+        <input
+            type="text"
+            id="search-input"
+            placeholder="Search products..."
+        >
+
+        <!-- Clear Search Button -->
+        <button onclick="clearSearch()">Clear Search</button>
+
+        <!-- Sort Products -->
+        <select id="sort-products" onchange="sortProducts()">
+            <option value="">Sort by Price</option>
+            <option value="low-high">Price: Low to High</option>
+            <option value="high-low">Price: High to Low</option>
+        </select>
+        <!-- Price Range Filter -->
+         <div class="price-filter">
+            <input
+            type="number"
+            id="min-price"
+            placeholder="Minimum Price"
+            min="0"
+            >
+
+            <input
+            type="number"
+            id="max-price"
+            placeholder="Maximum Price"
+            min="0"
+            >
+            <button onclick="filterByPrice()">Apply Price Filter</button>
         </div>
+
+        <!-- Product Count -->
+        <p id="product-count"></p>
+
+        <!-- Dynamic Product Container -->
+        <div class="product-container" id="product-container">
+        </div>
+
     </section>
 
     <!-- Connect JavaScript -->
