@@ -322,3 +322,14 @@ Start implementing shopping cart functionality.
 - Tested the website in desktop and mobile views.
 
 **Status:** Completed
+### Day 14 – Frontend and Backend Integration
+
+- Connected JavaScript with the ShopSphere frontend.
+- Implemented the Add to Cart functionality.
+- Used JavaScript Fetch API to send POST requests to FastAPI.
+- Configured CORS middleware.
+- Connected frontend buttons with the backend cart API.
+- Tested adding products to the cart.
+- Verified cart data using Swagger UI and MySQL.
+
+**Status:** Completed
