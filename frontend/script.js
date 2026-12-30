@@ -252,5 +252,76 @@ async function removeCartItem(cartId) {
     }
 }
 
+
+async function checkout() {
+    const confirmOrder = confirm("Are you sure you want to place this order?");
+
+    if (!confirmOrder) {
+        return;
+    }
+
+    try {
+        const response = await fetch("http://127.0.0.1:8000/checkout", {
+            method: "POST"
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+            alert(
+                `Order placed successfully!\nOrder ID: ${data.order_id}\nTotal: ₹${data.total_amount}`
+            );
+
+            loadCart();
+        } else {
+            alert(data.detail);
+        }
+    } catch (error) {
+        alert("Unable to place your order.");
+        console.error(error);
+    }
+}
+
+async function loadOrders() {
+    try {
+        const response = await fetch("http://127.0.0.1:8000/orders");
+        const orders = await response.json();
+
+        displayOrders(orders);
+    } catch (error) {
+        console.error("Error loading orders:", error);
+    }
+}
+
+function displayOrders(orders) {
+    const container = document.getElementById("orders-container");
+
+    container.innerHTML = "";
+
+    if (orders.length === 0) {
+        container.innerHTML = "<p>No orders found.</p>";
+        return;
+    }
+
+    orders.forEach(order => {
+        const orderItem = document.createElement("div");
+
+        orderItem.className = "order-item";
+
+        orderItem.innerHTML = `
+            <h3>Order ID: ${order.order_id}</h3>
+            <p>Product: ${order.name}</p>
+            <p>Quantity: ${order.quantity}</p>
+            <p>Price: ₹${order.price}</p>
+            <p>Subtotal: ₹${order.subtotal}</p>
+            <p>Total Amount: ₹${order.total_amount}</p>
+            <p>Order Date: ${order.order_date}</p>
+            <hr>
+        `;
+
+        container.appendChild(orderItem);
+    });
+}
 loadProducts();
 loadCart();
+loadOrders();

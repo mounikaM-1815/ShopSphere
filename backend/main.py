@@ -331,3 +331,107 @@ def remove_from_cart(cart_id: int):
     finally:
         cursor.close()
         connection.close()
+
+@app.post("/checkout")
+def checkout():
+    connection = get_db_connection()
+    cursor = connection.cursor(dictionary=True)
+
+    try:
+        connection.start_transaction()
+
+        cursor.execute("""
+            SELECT
+                cart_items.id,
+                cart_items.product_id,
+                cart_items.quantity,
+                products.price,
+                (products.price * cart_items.quantity) AS subtotal
+            FROM cart_items
+            JOIN products
+            ON cart_items.product_id = products.id
+            FOR UPDATE
+        """)
+
+        cart_items = cursor.fetchall()
+
+        if not cart_items:
+            raise HTTPException(
+                status_code=400,
+                detail="Your cart is empty"
+            )
+
+        total_amount = sum(
+            item["subtotal"] for item in cart_items
+        )
+
+        cursor.execute(
+            "INSERT INTO orders (total_amount) VALUES (%s)",
+            (total_amount,)
+        )
+
+        order_id = cursor.lastrowid
+
+        for item in cart_items:
+            cursor.execute(
+                """
+                INSERT INTO order_items
+                (order_id, product_id, quantity, price)
+                VALUES (%s, %s, %s, %s)
+                """,
+                (
+                    order_id,
+                    item["product_id"],
+                    item["quantity"],
+                    item["price"]
+                )
+            )
+
+        cursor.execute("DELETE FROM cart_items")
+
+        connection.commit()
+
+        return {
+            "message": "Order placed successfully",
+            "order_id": order_id,
+            "total_amount": total_amount,
+            "items": len(cart_items)
+        }
+
+    except Exception:
+        connection.rollback()
+        raise
+
+    finally:
+        cursor.close()
+        connection.close()
+
+@app.get("/orders")
+def get_orders():
+    connection = get_db_connection()
+    cursor = connection.cursor(dictionary=True)
+
+    try:
+        cursor.execute("""
+            SELECT
+                orders.id AS order_id,
+                orders.total_amount,
+                orders.order_date,
+                order_items.product_id,
+                products.name,
+                order_items.quantity,
+                order_items.price,
+                (order_items.quantity * order_items.price) AS subtotal
+            FROM orders
+            JOIN order_items
+            ON orders.id = order_items.order_id
+            JOIN products
+            ON order_items.product_id = products.id
+            ORDER BY orders.id DESC
+        """)
+
+        return cursor.fetchall()
+
+    finally:
+        cursor.close()
+        connection.close()

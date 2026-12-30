@@ -386,3 +386,22 @@ Start implementing shopping cart functionality.
 **Technologies Used:** HTML, CSS, JavaScript, Python, FastAPI, MySQL.
 
 **Status:** Completed
+### Day 18 – Checkout and Order Management
+
+**Completed Tasks:**
+- Created `orders` and `order_items` tables in MySQL.
+- Implemented the checkout API using FastAPI.
+- Added automatic order total calculation.
+- Saved order details and purchased products in MySQL.
+- Cleared the shopping cart after successful checkout.
+- Implemented the GET `/orders` API to retrieve order history.
+- Connected the checkout functionality with the frontend.
+- Added a Proceed to Checkout button.
+- Created the My Orders section in the frontend.
+- Displayed order ID, product name, quantity, price, subtotal, total amount, and order date.
+- Added styling to the order history section.
+- Tested checkout and order history functionalities successfully.
+
+**Technologies Used:** HTML, CSS, JavaScript, Python, FastAPI, MySQL.
+
+**Status:** Completed
