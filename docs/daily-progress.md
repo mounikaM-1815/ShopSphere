@@ -405,3 +405,20 @@ Start implementing shopping cart functionality.
 **Technologies Used:** HTML, CSS, JavaScript, Python, FastAPI, MySQL.
 
 **Status:** Completed
+### Day 19 – Order Tracking and Status Management
+
+**Completed Tasks:**
+- Added an order status column to the MySQL orders table.
+- Created an API to update order statuses.
+- Implemented order status validation.
+- Updated the GET `/orders` API to retrieve order statuses.
+- Connected order status information with the frontend.
+- Displayed the current order status in My Orders.
+- Created a visual order tracking timeline.
+- Added tracking styles using CSS.
+- Implemented automatic order history refresh every 10 seconds.
+- Tested order status updates and automatic tracking successfully.
+
+**Technologies Used:** HTML, CSS, JavaScript, Python, FastAPI, MySQL.
+
+**Status:** Completed

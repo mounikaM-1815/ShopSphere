@@ -28,7 +28,8 @@ class CartItem(BaseModel):
 
 class CartUpdate(BaseModel):
     quantity: int
-
+class OrderStatusUpdate(BaseModel):
+    status: str
 @app.get("/")
 def home():
     return {"message": "Welcome to ShopSphere"}
@@ -406,6 +407,7 @@ def checkout():
         cursor.close()
         connection.close()
 
+
 @app.get("/orders")
 def get_orders():
     connection = get_db_connection()
@@ -417,6 +419,7 @@ def get_orders():
                 orders.id AS order_id,
                 orders.total_amount,
                 orders.order_date,
+                orders.status,
                 order_items.product_id,
                 products.name,
                 order_items.quantity,
@@ -431,6 +434,56 @@ def get_orders():
         """)
 
         return cursor.fetchall()
+
+    finally:
+        cursor.close()
+        connection.close()
+
+@app.put("/orders/{order_id}/status")
+def update_order_status(order_id: int, item: OrderStatusUpdate):
+
+    allowed_statuses = [
+        "Placed",
+        "Processing",
+        "Shipped",
+        "Delivered"
+    ]
+
+    if item.status not in allowed_statuses:
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid order status"
+        )
+
+    connection = get_db_connection()
+    cursor = connection.cursor(dictionary=True)
+
+    try:
+        cursor.execute(
+            "SELECT * FROM orders WHERE id = %s",
+            (order_id,)
+        )
+
+        order = cursor.fetchone()
+
+        if not order:
+            raise HTTPException(
+                status_code=404,
+                detail="Order not found"
+            )
+
+        cursor.execute(
+            "UPDATE orders SET status = %s WHERE id = %s",
+            (item.status, order_id)
+        )
+
+        connection.commit()
+
+        return {
+            "message": "Order status updated successfully",
+            "order_id": order_id,
+            "status": item.status
+        }
 
     finally:
         cursor.close()

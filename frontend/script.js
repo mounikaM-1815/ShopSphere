@@ -293,6 +293,8 @@ async function loadOrders() {
     }
 }
 
+
+
 function displayOrders(orders) {
     const container = document.getElementById("orders-container");
 
@@ -304,8 +306,27 @@ function displayOrders(orders) {
     }
 
     orders.forEach(order => {
-        const orderItem = document.createElement("div");
+        const statuses = [
+            "Placed",
+            "Processing",
+            "Shipped",
+            "Delivered"
+        ];
 
+        const currentIndex = statuses.indexOf(order.status);
+
+        const timeline = statuses.map((status, index) => {
+            const completed = index <= currentIndex;
+
+            return `
+                <div class="tracking-step ${completed ? "completed" : ""}">
+                    <span class="tracking-dot"></span>
+                    <span>${status}</span>
+                </div>
+            `;
+        }).join("");
+
+        const orderItem = document.createElement("div");
         orderItem.className = "order-item";
 
         orderItem.innerHTML = `
@@ -316,7 +337,11 @@ function displayOrders(orders) {
             <p>Subtotal: ₹${order.subtotal}</p>
             <p>Total Amount: ₹${order.total_amount}</p>
             <p>Order Date: ${order.order_date}</p>
-            <hr>
+            <p><strong>Current Status: ${order.status}</strong></p>
+
+            <div class="tracking-timeline">
+                ${timeline}
+            </div>
         `;
 
         container.appendChild(orderItem);
@@ -325,3 +350,7 @@ function displayOrders(orders) {
 loadProducts();
 loadCart();
 loadOrders();
+
+setInterval(() => {
+    loadOrders();
+}, 10000);
