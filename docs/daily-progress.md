@@ -368,3 +368,21 @@ Start implementing shopping cart functionality.
 - MySQL
 
 **Status:** Completed 
+### Day 17 – Shopping Cart Integration
+
+**Completed Tasks:**
+- Created a Shopping Cart section in the frontend.
+- Connected the frontend cart with the FastAPI backend.
+- Retrieved cart items from the MySQL database and displayed them dynamically.
+- Displayed product name, price, quantity, and subtotal.
+- Implemented dynamic cart total calculation.
+- Added buttons to increase and decrease product quantities.
+- Connected quantity updates to the backend PUT API.
+- Implemented product removal using the DELETE API.
+- Added a confirmation message before removing cart items.
+- Automatically refreshed cart details after adding, updating, or removing products.
+- Tested all cart functionalities successfully.
+
+**Technologies Used:** HTML, CSS, JavaScript, Python, FastAPI, MySQL.
+
+**Status:** Completed

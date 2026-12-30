@@ -16,6 +16,7 @@ async function addToCart(productId) {
 
         if (response.ok) {
             alert("Product added to cart successfully!");
+            loadCart();
         } else {
             alert(data.detail);
         }
@@ -26,14 +27,9 @@ async function addToCart(productId) {
     }
 }
 
-
-// Store all products fetched from the database
 let allProducts = [];
 
-
-// Display products on the webpage
 function displayProducts(products) {
-
     const container = document.getElementById("product-container");
 
     const count = products.length;
@@ -49,7 +45,6 @@ function displayProducts(products) {
     }
 
     products.forEach(product => {
-
         const productCard = document.createElement("div");
 
         productCard.className = "product-card";
@@ -63,14 +58,10 @@ function displayProducts(products) {
         `;
 
         container.appendChild(productCard);
-
     });
 }
 
-
-// Fetch products from FastAPI
 async function loadProducts() {
-
     try {
         const response = await fetch("http://127.0.0.1:8000/products");
 
@@ -83,10 +74,7 @@ async function loadProducts() {
     }
 }
 
-
-// Apply search, price filter and sorting together
 function applyFilters() {
-
     const searchText =
         document.getElementById("search-input").value.toLowerCase();
 
@@ -102,48 +90,28 @@ function applyFilters() {
     const sortValue =
         document.getElementById("sort-products").value;
 
-
-    // Filter products based on name and price
     let filteredProducts = allProducts.filter(product => {
-
         return product.name.toLowerCase().includes(searchText) &&
                product.price >= minPrice &&
                product.price <= maxPrice;
-
     });
 
-
-    // Sort products by price
     if (sortValue === "low-high") {
-
         filteredProducts.sort((a, b) => a.price - b.price);
-
     } else if (sortValue === "high-low") {
-
         filteredProducts.sort((a, b) => b.price - a.price);
-
     }
 
-
-    // Display final filtered products
     displayProducts(filteredProducts);
-
 }
 
-
-// Search products while typing
 document.getElementById("search-input").addEventListener("input", applyFilters);
 
-
-// Sort products
 function sortProducts() {
     applyFilters();
 }
 
-
-// Filter products by price
 function filterByPrice() {
-
     const minPrice =
         Number(document.getElementById("min-price").value) || 0;
 
@@ -151,26 +119,138 @@ function filterByPrice() {
         document.getElementById("max-price").value;
 
     if (maxInput !== "" && minPrice > Number(maxInput)) {
-
         alert("Minimum price cannot be greater than maximum price.");
-
         return;
     }
 
     applyFilters();
-
 }
 
-
-// Clear search
 function clearSearch() {
-
     document.getElementById("search-input").value = "";
-
     applyFilters();
-
 }
 
+async function loadCart() {
+    try {
+        const response = await fetch("http://127.0.0.1:8000/cart");
 
-// Load products when the page opens
+        const cartItems = await response.json();
+
+        displayCart(cartItems);
+
+    } catch (error) {
+        console.error("Error loading cart:", error);
+    }
+}
+
+function displayCart(cartItems) {
+    const container = document.getElementById("cart-container");
+    const totalContainer = document.getElementById("cart-total");
+
+    container.innerHTML = "";
+
+    if (cartItems.length === 0) {
+        container.innerHTML = "<p>Your cart is empty.</p>";
+        totalContainer.innerHTML = "<h3>Total: ₹0</h3>";
+        return;
+    }
+
+    let total = 0;
+
+    cartItems.forEach(item => {
+        total += Number(item.subtotal);
+
+        const cartItem = document.createElement("div");
+
+        cartItem.className = "cart-item";
+
+        cartItem.innerHTML = `
+            <h3>${item.name}</h3>
+            <p>Price: ₹${item.price}</p>
+
+            <button onclick="updateCartQuantity(${item.id}, ${item.quantity - 1})">
+                -
+            </button>
+
+            <span>${item.quantity}</span>
+
+            <button onclick="updateCartQuantity(${item.id}, ${item.quantity + 1})">
+                +
+            </button>
+
+            <p>Subtotal: ₹${item.subtotal}</p>
+
+            <button onclick="removeCartItem(${item.id})">
+                Remove
+            </button>
+        `;
+
+        container.appendChild(cartItem);
+    });
+
+    totalContainer.innerHTML = `<h3>Total: ₹${total}</h3>`;
+}
+
+async function updateCartQuantity(cartId, newQuantity) {
+    if (newQuantity < 1) {
+        alert("Quantity cannot be less than 1.");
+        return;
+    }
+
+    try {
+        const response = await fetch(`http://127.0.0.1:8000/cart/${cartId}`, {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                quantity: newQuantity
+            })
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+            loadCart();
+        } else {
+            alert(data.detail);
+        }
+
+    } catch (error) {
+        alert("Unable to update cart quantity.");
+        console.error(error);
+    }
+}
+
+async function removeCartItem(cartId) {
+    const confirmDelete = confirm(
+        "Are you sure you want to remove this product?"
+    );
+
+    if (!confirmDelete) {
+        return;
+    }
+
+    try {
+        const response = await fetch(`http://127.0.0.1:8000/cart/${cartId}`, {
+            method: "DELETE"
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+            alert("Product removed from cart!");
+            loadCart();
+        } else {
+            alert(data.detail);
+        }
+
+    } catch (error) {
+        alert("Unable to remove product.");
+        console.error(error);
+    }
+}
+
 loadProducts();
+loadCart();
